@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { supabaseConfigured } from "@/lib/supabase/config";
 import { isRealBranchId } from "@/lib/data/orders";
 import { coalesced } from "@/lib/realtime";
 import type { DataError } from "@/lib/data/result";
@@ -12,7 +11,7 @@ const EMPTY: ShiftDay = { date: "", weekday: 1, assignments: [], template: [], t
 const RESPALDO_MS = 20_000;
 
 export const useFloorShift = (branchId: string | null, enabled: boolean) => {
-  const live = enabled && supabaseConfigured && isRealBranchId(branchId);
+  const live = enabled && isRealBranchId(branchId);
   const [shift, setShift] = useState<ShiftDay>(EMPTY);
   const [ready, setReady] = useState(!live);
   const [syncError, setSyncError] = useState<DataError | null>(null);

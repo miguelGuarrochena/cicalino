@@ -5,7 +5,7 @@ import { useApp } from "@/components/providers/Providers";
 import { useToast } from "@/components/ui/Toast";
 import { useConfigStore } from "@/lib/store/config-store";
 import { useSessionStore } from "@/lib/store/session-store";
-import { useWaitlistStore } from "@/lib/store/waitlist-store";
+import { useWaitlistStore, WAITLIST_KEY } from "@/lib/store/waitlist-store";
 import {
   staffWaitlistCancelIds,
   pushGuestCancelAlert,
@@ -116,7 +116,7 @@ export const useWaitlistCancelWatch = () => {
       apply();
       const unsub = useWaitlistStore.subscribe(apply);
       const onStorage = (e: StorageEvent) => {
-        if (e.key === "cicalino-espera-demo-v3") {
+        if (e.key === WAITLIST_KEY) {
           const r = useWaitlistStore.persist.rehydrate();
           if (r && typeof (r as Promise<void>).then === "function") {
             void (r as Promise<void>).then(apply);

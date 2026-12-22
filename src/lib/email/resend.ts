@@ -1,5 +1,6 @@
 import "server-only";
 
+import { serviceClosed } from "@/lib/closed";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
 const API_KEY = process.env.RESEND_API_KEY ?? "";
@@ -48,6 +49,10 @@ export const sendEmail = async (opts: {
       error,
       proveedorId: id,
     });
+
+  /* Con el servicio cerrado no sale ningún mail a los locales. Queda el de
+   * recuperar la contraseña, que también usa el superadmin. */
+  if (serviceClosed && opts.tipo !== "recuperacion") return false;
 
   if (!API_KEY) {
     await registrar(false, "Falta RESEND_API_KEY");

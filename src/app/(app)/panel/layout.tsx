@@ -9,6 +9,8 @@ import { SoundToggle } from "@/components/panel/SoundToggle";
 import { BranchSwitcher } from "@/components/panel/BranchSwitcher";
 import { PanelMenu } from "@/components/panel/PanelMenu";
 import { ThemeToggle } from "@/components/ui/Controls";
+import { DemoBanner } from "@/components/panel/DemoBanner";
+import { useBrowserValue } from "@/lib/hooks/useBrowserValue";
 import { useWakeLock } from "@/lib/hooks/useWakeLock";
 import { useBranchConfigSync } from "@/lib/hooks/useBranchConfigSync";
 import { useSessionStore } from "@/lib/store/session-store";
@@ -69,7 +71,7 @@ const BannerImpersonacion = () => {
   );
 };
 
-const PanelLayout = ({
+const PanelShell = ({
   children,
 }: Readonly<{ children: React.ReactNode }>) => {
   const role = useSessionStore((s) => s.rol);
@@ -94,6 +96,7 @@ const PanelLayout = ({
 
   return (
     <div className="flex min-h-dvh flex-col bg-crema">
+      <DemoBanner />
       <BannerImpersonacion />
       {role !== "superadmin" && <EsperaCancelWatch />}
       {role !== "superadmin" && <FloorAttentionWatch />}
@@ -169,6 +172,23 @@ const PanelLayout = ({
       {role !== "superadmin" && <InstallBanner />}
     </div>
   );
+};
+
+/* Estas páginas se generan en el build, sin saber si quien entra viene a la
+ * demo. Se espera a estar en el navegador para que el primer render no
+ * contradiga al HTML. */
+const PanelLayout = ({
+  children,
+}: Readonly<{ children: React.ReactNode }>) => {
+  const enNavegador = useBrowserValue(() => true, false);
+  if (!enNavegador) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-crema">
+        <MascotLoader className="h-16" />
+      </div>
+    );
+  }
+  return <PanelShell>{children}</PanelShell>;
 };
 
 export default PanelLayout;

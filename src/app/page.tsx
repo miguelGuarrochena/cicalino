@@ -7,7 +7,6 @@ import { Logo } from "@/components/ui/Logo";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { LastVisitBanner } from "@/components/customer/LastVisitBanner";
-import { PricingTeaser } from "@/components/landing/PricingTeaser";
 import { ModulesOverview } from "@/components/landing/ModulesOverview";
 import { SplitBillSection } from "@/components/landing/SplitBillSection";
 import { OrderModesSection } from "@/components/landing/OrderModesSection";
@@ -100,14 +99,12 @@ const Home = () => {
             style={{ animationDelay: "0.38s" }}
           >
             <Link
-              href="/probar"
+              href="/demo"
               className="flex min-h-13 w-full items-center justify-center rounded-full bg-marca px-8 text-base font-semibold text-crema transition hover:bg-marca-fuerte active:scale-95 sm:w-auto"
             >
               {t("home.ctaProbar")}
             </Link>
             <p className="text-xs text-carbon/50">{t("home.ctaProbarNota")}</p>
-            {/* Secundario unico. "Ya tengo cuenta" salio de aca: el header
-                sticky ya tiene Entrar siempre visible. */}
             <button
               type="button"
               onClick={() => setWalkOpen(true)}
@@ -196,8 +193,6 @@ const Home = () => {
 
         <SplitBillSection />
 
-        <PricingTeaser />
-
         <section
           id="faq"
           className="scroll-mt-24 border-t border-linea/80 px-6 py-16 sm:px-8 sm:py-20"
@@ -225,7 +220,7 @@ const Home = () => {
           <p className="mt-3 text-carbon/60">{t("home.cierreSub")}</p>
           <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-center gap-2">
             <Link
-              href="/probar"
+              href="/demo"
               className="flex min-h-13 w-full items-center justify-center rounded-full bg-marca px-8 text-base font-semibold text-crema transition hover:bg-marca-fuerte active:scale-95 sm:w-auto"
             >
               {t("home.ctaProbar")}

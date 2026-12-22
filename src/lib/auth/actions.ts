@@ -6,6 +6,7 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getCurrentProfile } from "@/lib/auth/profile";
 import { sharedRateLimit } from "@/lib/security/rateLimitShared";
+import { CLOSED_ERROR, serviceClosed } from "@/lib/closed";
 import type { UserRole } from "@/lib/db/schema";
 
 type Resultado = { ok: true } | { ok: false; error: string };
@@ -61,7 +62,9 @@ export const signIn = async (
     await supabase.auth.signOut();
     return {
       ok: false,
-      error: "Tu cuenta no tiene un perfil asignado. Escribinos a info@cicalino.net.",
+      error: serviceClosed
+        ? "Cicalino quedó solo como demo y las cuentas ya no están activas. Escribinos a info@cicalino.net."
+        : "Tu cuenta no tiene un perfil asignado. Escribinos a info@cicalino.net.",
     };
   }
 
@@ -87,6 +90,7 @@ export const invitarAdmin = async (
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const admin = createAdminSupabase();
   if (!admin) return { ok: false, error: "Falta SUPABASE_SECRET_KEY" };
   const { error } = await admin.auth.admin.inviteUserByEmail(email, {

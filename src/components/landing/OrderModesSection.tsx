@@ -70,7 +70,7 @@ export const OrderModesSection = () => {
         </p>
         <div className="mt-6 flex justify-center">
           <Link
-            href="/probar"
+            href="/demo"
             className="flex min-h-12 items-center justify-center rounded-full bg-marca px-7 text-sm font-semibold text-crema transition hover:bg-marca-fuerte active:scale-95"
           >
             {t("home.ctaProbar")}

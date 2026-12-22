@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { storeKey } from "@/lib/demo";
 
 import type { BusinessType } from "@/lib/types";
 import type { BrandColorId } from "@/lib/customerBrand";
@@ -244,7 +245,7 @@ export const useConfigStore = create<ConfigState>()(
         set((s) => ({ employees: s.employees.filter((e) => e.id !== id) })),
     }),
     {
-      name: "cicalino-config",
+      name: storeKey("cicalino-config"),
       skipHydration: true,
       partialize: (s) => {
         const operacion = {

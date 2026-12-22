@@ -7,6 +7,7 @@ import { ok, fail, desdeSupabase, type DataResult } from "@/lib/data/result";
 import { reportError } from "@/lib/observability";
 import type { ShiftDay, TableAssignment, TemplateRange, FloorTramo } from "@/lib/floorShift";
 import { parseTramo } from "@/lib/floorShift";
+import { watchDemoTables } from "@/lib/data/demoWatch";
 
 type RpcOutcome = { ok: true; data: Record<string, unknown> } | { ok: false; reason: string };
 
@@ -16,7 +17,7 @@ const rpc = async (
   scope: string,
 ): Promise<RpcOutcome> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { ok: false, reason: "not-configured" };
+  if (!supabase) return (await import("@/lib/data/demoTables")).demoRpc(fn, args);
   const { data, error } = await supabase.rpc(fn, args);
   if (error) {
     reportError(scope, error, args);
@@ -60,9 +61,7 @@ const mapShift = (raw: Record<string, unknown>): ShiftDay => ({
 
 export const fetchFloorShift = async (branchId: string): Promise<DataResult<ShiftDay>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) {
-    return ok({ date: "", weekday: 1, assignments: [], template: [], turnosPiso: 1 });
-  }
+  if (!supabase) return ok((await import("@/lib/data/demoTables")).demoShift());
   const { data, error } = await supabase.rpc("mesa_jornada_leer", { p_local: branchId });
   if (error) {
     reportError("panel.jornada.leer", error, { branchId });
@@ -76,7 +75,7 @@ export const subscribeFloorShift = (
   onChange: () => void,
 ): { unsubscribe: () => void; isHealthy: () => boolean } => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { unsubscribe: () => {}, isHealthy: () => false };
+  if (!supabase) return watchDemoTables(onChange);
 
   const fire = debounced(onChange);
   let channel: RealtimeChannel | null = null;

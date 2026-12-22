@@ -6,6 +6,7 @@ import { useConfigStore } from "@/lib/store/config-store";
 import { newOrderSchema, parseInput, orderTransitionSources } from "@/lib/schemas";
 import { debounced, watchChannel } from "@/lib/realtime";
 import { ok, fail, desdeSupabase, type DataResult } from "@/lib/data/result";
+import { watchDemoTables } from "@/lib/data/demoWatch";
 import { reportError, reportQueryError, reportWarning } from "@/lib/observability";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import type { OrderStatus, OrderView } from "@/lib/types";
@@ -218,7 +219,25 @@ export const fetchKitchenBoard = async (
   branchId: string,
 ): Promise<DataResult<KitchenTicket[]>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return ok([]);
+  if (!supabase) {
+    return ok(
+      (await import("@/lib/data/demoTables")).demoBills().flatMap((b) =>
+        b.orders
+          .filter((o) => o.status === "en_preparacion")
+          .map((o) => ({
+            id: o.id,
+            reference: String(b.session.tableNumber),
+            alias: b.guests.find((g) => g.id === o.guestId)?.name ?? null,
+            status: "en_preparacion" as const,
+            createdAt: o.createdAt,
+            readyAt: o.readyAt,
+            doneAt: o.kitchenDoneAt ?? null,
+            tableNumber: b.session.tableNumber,
+            items: o.items,
+          })),
+      ),
+    );
+  }
   const { data, error, status } = await supabase
     .from("pedidos")
     .select(
@@ -268,7 +287,11 @@ export const fetchKitchenBoard = async (
  * hasta que el mostrador marca listo. */
 export const markKitchenDone = async (id: string): Promise<OrderStatusResult> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { ok: false, reason: "error" };
+  if (!supabase) {
+    return (await import("@/lib/data/demoTables")).demoKitchenDone(id)
+      ? { ok: true }
+      : { ok: false, reason: "ya-anotado" };
+  }
   const now = new Date().toISOString();
   const { data, error } = await supabase
     .from("pedidos")
@@ -538,7 +561,7 @@ export const updateOrderStatus = async (
   estado: OrderStatus,
 ): Promise<OrderStatusResult> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { ok: false, reason: "error" };
+  if (!supabase) return (await import("@/lib/data/demoTables")).demoOrderStatus(id, estado);
   const desde = orderTransitionSources(estado);
   if (!desde.length) {
     reportWarning("panel.pedidos.estado", `sin origen válido hacia ${estado}`, {
@@ -585,7 +608,7 @@ export const subscribeOrders = (
   channelSuffix = "",
 ): { unsubscribe: () => void; isHealthy: () => boolean } => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { unsubscribe: () => {}, isHealthy: () => false };
+  if (!supabase) return watchDemoTables(onChange);
 
   const fire = debounced(onChange);
   let channel: RealtimeChannel | null = null;

@@ -2,6 +2,9 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { OrderStatus, OrderView } from "@/lib/types";
 import { ordersDemo } from "@/lib/mock";
+import { storeKey } from "@/lib/demo";
+
+export const ORDERS_KEY = storeKey("cicalino-pedidos");
 
 interface OrdersState {
   pedidos: OrderView[];
@@ -60,7 +63,7 @@ export const useOrdersStore = create<OrdersState>()(
       setCargando: (cargando) => set({ cargando }),
     }),
     {
-      name: "cicalino-pedidos",
+      name: ORDERS_KEY,
       skipHydration: true,
       partialize: (s) => ({
         pedidos: s.pedidos,

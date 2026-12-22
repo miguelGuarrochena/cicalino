@@ -73,9 +73,8 @@ describe("Low — CSP por ruta (nonce solo donde llega)", () => {
   const estaticas = [
     "/",
     "/login",
-    "/pricing",
+    "/demo",
     "/faq",
-    "/probar",
     "/terms",
     "/privacy",
     "/panel",
@@ -146,9 +145,8 @@ describe("Low — CSP por ruta (nonce solo donde llega)", () => {
     expect(admiteNonce("/admin")).toBe(true);
     expect(admiteNonce("/admin/cliente/1")).toBe(true);
     /* Estas empiezan parecido pero son estáticas. */
-    expect(admiteNonce("/pricing")).toBe(false);
+    expect(admiteNonce("/demo")).toBe(false);
     expect(admiteNonce("/privacy")).toBe(false);
-    expect(admiteNonce("/probar")).toBe(false);
     expect(admiteNonce("/panel")).toBe(false);
     expect(admiteNonce("/panel/espera")).toBe(false);
     expect(admiteNonce("/")).toBe(false);

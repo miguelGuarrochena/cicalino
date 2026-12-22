@@ -1,5 +1,6 @@
 "use server";
 
+import { CLOSED_ERROR, serviceClosed } from "@/lib/closed";
 import { headers } from "next/headers";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getCurrentProfile } from "@/lib/auth/profile";
@@ -87,6 +88,7 @@ const rateLimitContract = async (
 export const getContractByToken = async (
   token: string,
 ): Promise<PublicContract | null> => {
+  if (serviceClosed) return null;
   const t = token.trim();
   if (t.length < 16) return null;
   if (!(await rateLimitContract("get", t))) return null;
@@ -141,6 +143,7 @@ export const getContractByToken = async (
 };
 
 export const acceptContract = async (token: string): Promise<Simple> => {
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const t = token.trim();
   if (t.length < 16) return { ok: false, error: "Link inválido." };
   if (!(await rateLimitContract("accept", t))) {
@@ -211,6 +214,7 @@ export const sendContractLink = async (
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const v = parseInput(idSchema, { id: organizationId });
   if (!v.ok) return { ok: false, error: v.error };
   return sendContractLinkInternal(v.data.id);
@@ -223,6 +227,7 @@ export const getContractLink = async (
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const v = parseInput(idSchema, { id: organizationId });
   if (!v.ok) return { ok: false, error: v.error };
 

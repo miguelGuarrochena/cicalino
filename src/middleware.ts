@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { buildCsp, cspEnforce } from "@/lib/security/csp";
-import { tieneCookieDeSesion } from "@/lib/security/session-cookie";
+import { isClosedApi, isClosedPage, serviceClosed } from "@/lib/closed";
+import { DEMO_COOKIE, isDemoToken } from "@/lib/demo";
 
 type CookieItem = { name: string; value: string; options?: CookieOptions };
 
@@ -13,6 +14,13 @@ const nuevoNonce = (): string => {
 
 export const middleware = async (req: NextRequest) => {
   const path = req.nextUrl.pathname;
+
+  if (isClosedApi(path)) {
+    return NextResponse.json({ ok: false, reason: "closed" }, { status: 410 });
+  }
+  /* El cron se autoriza solo, con su token. */
+  if (path.startsWith("/api/")) return NextResponse.next();
+
   const protegido = path.startsWith("/panel") || path.startsWith("/admin");
   const esLogin = path === "/login" || path === "/entrar";
 
@@ -44,6 +52,13 @@ export const middleware = async (req: NextRequest) => {
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+  /* La demo no lleva cuenta. Solo abre las pantallas de /panel, que no traen
+   * datos: con la cookie puesta el navegador usa los de ejemplo, y lo real lo
+   * sigue cuidando la base (RLS). /admin queda afuera. */
+  if (path.startsWith("/panel") && req.cookies.get(DEMO_COOKIE)?.value === "1") {
+    return seguir();
+  }
+
   if ((!url || !anon) && process.env.NODE_ENV === "production" && protegido) {
     return conCsp(
       new NextResponse("Cicalino: faltan variables de Supabase en el deploy.", {
@@ -53,23 +68,14 @@ export const middleware = async (req: NextRequest) => {
     );
   }
 
-  /* La landing es la puerta para quien todavía no es cliente. Al dueño que ya
-   * entró una vez no le sirve: cada vez que abre el navegador tiene que pasar
-   * por ahí y tocar "Entrar". Si la cookie de sesión está, va derecho al panel.
-   *
-   * La landing sigue a mano con /?web=1, que es el link "Ver la web" del menú
-   * del panel. Un buscador o un comensal no tienen esa cookie, así que para
-   * ellos la home no cambia. */
-  if (
-    path === "/" &&
-    !req.nextUrl.searchParams.has("web") &&
-    tieneCookieDeSesion(req.cookies.getAll().map((c) => c.name))
-  ) {
-    const panel = req.nextUrl.clone();
-    panel.pathname = "/panel";
-    panel.search = "";
-    return conCsp(NextResponse.redirect(panel));
-  }
+  const irA = (destino: string) => {
+    const to = req.nextUrl.clone();
+    to.pathname = destino;
+    to.search = "";
+    return conCsp(NextResponse.redirect(to));
+  };
+
+  if (isClosedPage(path, isDemoToken)) return irA("/cerrado");
 
   /* /panel and /admin need a session. Public routes skip getUser(): it's a
    * network call to Supabase Auth, and customer screens poll every few
@@ -97,6 +103,9 @@ export const middleware = async (req: NextRequest) => {
     data: { user },
   } = await supabase.auth.getUser();
 
+  /* Sin cuenta, /panel es la demo (por ejemplo, si venció su cookie). */
+  if (serviceClosed && !user && path.startsWith("/panel")) return irA("/demo");
+
   if (protegido && !user) {
     const login = req.nextUrl.clone();
     login.pathname = "/login";
@@ -104,16 +113,20 @@ export const middleware = async (req: NextRequest) => {
     return conCsp(NextResponse.redirect(login));
   }
 
-  if (user && esLogin) {
+  if (user && (esLogin || (serviceClosed && protegido))) {
     const { data: perfil } = await supabase
       .from("usuarios")
       .select("rol")
       .eq("id", user.id)
       .maybeSingle();
-    const dest = req.nextUrl.clone();
-    dest.pathname = perfil?.rol === "superadmin" ? "/admin" : "/panel";
-    dest.search = "";
-    return conCsp(NextResponse.redirect(dest));
+    const superadmin = perfil?.rol === "superadmin";
+    if (esLogin) {
+      if (superadmin) return irA("/admin");
+      /* Una sesión vieja de un local no tapa el login. */
+      if (!serviceClosed) return irA("/panel");
+    } else if (!superadmin) {
+      return irA("/cerrado");
+    }
   }
 
   return conCsp(res);
@@ -121,11 +134,10 @@ export const middleware = async (req: NextRequest) => {
 
 export const config = {
   matcher: [
-    /* Las rutas de /api no renderizan HTML, así que no necesitan CSP ni nonce,
-     * y ninguna depende del middleware para autorizar: las protegidas lo
-     * resuelven ellas mismas. Sacarlas de acá evita ejecutar el middleware en
-     * el endpoint más llamado de la app.
-     *
+    /* Las rutas de /api no llevan CSP ni nonce. Pasan por acá solo para
+     * contestar que el servicio cerró; el cron se autoriza por su cuenta. */
+    "/api/:path*",
+    /*
      * /monitoring es el túnel de Sentry: reenvía eventos y no tiene por qué
      * pasar por acá. */
     "/((?!api/|monitoring|_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",

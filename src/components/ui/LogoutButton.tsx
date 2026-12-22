@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { signOut } from "@/lib/auth/actions";
+import { demoMode, leaveDemo } from "@/lib/demo";
 import { clearSessionLocal } from "@/lib/store/session-store";
 import { useApp } from "@/components/providers/Providers";
 
@@ -12,6 +13,10 @@ export const LogoutButton = ({ className = "" }: { className?: string }) => {
 
   const salir = async () => {
     setLoading(true);
+    if (demoMode) {
+      leaveDemo();
+      return;
+    }
     clearSessionLocal();
     await signOut();
   };

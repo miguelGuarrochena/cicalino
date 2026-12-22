@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import QRCode from "qrcode";
 import { useApp } from "@/components/providers/Providers";
 import { useBrowserValue } from "@/lib/hooks/useBrowserValue";
+import { demoMode } from "@/lib/demo";
 import { ModalShell } from "@/components/ui/ModalShell";
 import { ModalCloseBtn } from "@/components/ui/ModalCloseBtn";
 import { PrintableQr } from "@/components/panel/PrintableQr";
@@ -217,11 +218,25 @@ export const QrModal = ({
             )}
           </div>
           <p className="mt-3 text-center text-sm text-carbon/60">
-            {pathPrefix === "/m" ? t("qr.mesaEscanea") : t("qr.escanea")}
+            {demoMode
+              ? t(pathPrefix === "/m" ? "demo.qrMesa" : "demo.qr")
+              : pathPrefix === "/m"
+                ? t("qr.mesaEscanea")
+                : t("qr.escanea")}
           </p>
+          {demoMode && (
+            <a
+              href={pathPrefix === "/m" ? "/como-funciona" : url}
+              target="_blank"
+              rel="noopener"
+              className={`mt-3 flex min-h-11 items-center justify-center rounded-full ${btnClass} px-5 text-sm font-semibold text-crema transition active:scale-95`}
+            >
+              {t(pathPrefix === "/m" ? "demo.verComoFunciona" : "demo.verCliente")}
+            </a>
+          )}
         </div>
 
-        <div className="mt-5 border-t border-linea pt-4">
+        {!demoMode && <div className="mt-5 border-t border-linea pt-4">
           <p className="mb-3 text-center text-xs text-carbon/50">
             {t("qr.sinCamara")}
           </p>
@@ -256,7 +271,7 @@ export const QrModal = ({
               {t("qr.imprimir")}
             </button>
           </div>
-        </div>
+        </div>}
 
         {onCancelar && (
           <div className="mt-4 border-t border-linea pt-3 text-center">

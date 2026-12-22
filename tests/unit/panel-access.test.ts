@@ -33,9 +33,10 @@ describe("Panel — acceso", () => {
     expect(store).not.toContain("desbloquearAdmin");
   });
 
-  it("Entrar de la landing y el marketing va al panel", () => {
-    expect(read("src/components/landing/LandingHeader.tsx")).toContain('href="/panel"');
-    expect(read("src/app/faq/page.tsx")).toContain('href="/panel"');
-    expect(read("src/app/pricing/page.tsx")).toContain('href="/panel"');
+  it("la landing y el marketing llevan a la demo, sin Entrar", () => {
+    for (const f of ["src/components/landing/LandingHeader.tsx", "src/app/faq/page.tsx"]) {
+      expect(read(f), f).toContain('href="/demo"');
+      expect(read(f), f).not.toMatch(/href="\/(panel|login)"/);
+    }
   });
 });

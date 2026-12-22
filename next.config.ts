@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
         destination: "/panel/pagos/:resto*",
         permanent: true,
       },
+      /* Ya no se venden planes ni hay prueba gratis. Los links viejos llevan a
+       * la demo. */
+      { source: "/pricing", destination: "/demo", permanent: false },
+      { source: "/probar", destination: "/demo", permanent: false },
     ];
   },
 

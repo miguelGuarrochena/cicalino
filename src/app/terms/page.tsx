@@ -31,6 +31,16 @@ const TerminosPage = () => {
           {es ? (
             <>
               <p>
+                <b className="text-carbon">Cicalino ya no está en servicio.</b>{" "}
+                Quedó solo una{" "}
+                <Link href="/demo" className="font-semibold text-marca hover:underline">
+                  demo
+                </Link>
+                : es gratis, usa datos inventados y no guarda nada. Lo que sigue
+                queda como referencia para las cuentas que contrataron el
+                servicio.
+              </p>
+              <p>
                 Al usar Cicalino aceptás estos términos. El servicio es una
                 plataforma para negocios gastronómicos: avisos de pedidos
                 listos, recepción (cola y reservas) y pagos divididos en mesa,
@@ -40,8 +50,7 @@ const TerminosPage = () => {
               <p>
                 <b className="text-carbon">Contratación.</b> El servicio se
                 contrata por organización y por cada sucursal activa, según los
-                módulos que tenga habilitados. El alta puede
-                incluir un período de prueba. Al contratar o continuar el
+                módulos que tenga habilitados. Al contratar o continuar el
                 servicio, el responsable aceptá estas bases (por ejemplo mediante
                 el link de aceptación que enviamos por mail) y abona según el
                 plan acordado (mensual o anual).
@@ -116,6 +125,15 @@ const TerminosPage = () => {
           ) : (
             <>
               <p>
+                <b className="text-carbon">Cicalino is no longer in service.</b>{" "}
+                What remains is a{" "}
+                <Link href="/demo" className="font-semibold text-marca hover:underline">
+                  demo
+                </Link>
+                : it is free, uses made-up data and saves nothing. The rest is
+                kept for reference for the accounts that contracted the service.
+              </p>
+              <p>
                 By using Cicalino you accept these terms. The product is a
                 platform for food businesses: order-ready notices, reception
                 (queue and reservations) and split table bills, according to
@@ -124,8 +142,7 @@ const TerminosPage = () => {
               </p>
               <p>
                 <b className="text-carbon">Contracting.</b> The service is sold
-                per organization and branch quota. Onboarding may include a
-                trial. To start or continue, the business owner accepts these
+                per organization and branch quota. To start or continue, the business owner accepts these
                 terms (e.g. via the acceptance link we email) and pays the agreed
                 plan (monthly or yearly).
               </p>

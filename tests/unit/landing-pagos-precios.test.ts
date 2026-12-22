@@ -1,13 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { COMBO_PACKS, PACK_PRICES, SOLO_PACKS } from "@/lib/pricing";
+import { translate } from "@/lib/i18n";
 
 const root = process.cwd();
-const landing = readFileSync(join(root, "src/components/landing/SplitBillSection.tsx"), "utf8");
-const catalog = readFileSync(join(root, "src/components/landing/PackCatalog.tsx"), "utf8");
+const read = (rel: string) => readFileSync(join(root, rel), "utf8");
+const landing = read("src/components/landing/SplitBillSection.tsx");
 
-describe("Landing — Pagos divididos y precios", () => {
+describe("Landing — Pagos divididos", () => {
   it("explica el flujo del cliente y lo que ve el local", () => {
     expect(landing).toContain("home.pagos.ladoCliente");
     expect(landing).toContain("home.pagos.ladoLocal");
@@ -18,19 +18,33 @@ describe("Landing — Pagos divididos y precios", () => {
     expect(landing).toContain("home.pagos.local.${k}");
     expect(landing).toContain("home.pagos.cierra");
   });
+});
 
-  it("el catálogo lista los tres módulos y los cuatro combos, con precios de billing", () => {
-    expect(catalog).toContain("SOLO_PACKS");
-    expect(catalog).toContain("COMBO_PACKS");
-    expect(catalog).toContain("PACK_PRICES");
-    expect(SOLO_PACKS).toEqual(["pedidos", "espera", "pagos"]);
-    expect(COMBO_PACKS).toEqual(["pack", "espera_pagos", "pedidos_pagos", "completo"]);
-    expect(PACK_PRICES.pedidos).toBe(20_000);
-    expect(PACK_PRICES.espera).toBe(10_000);
-    expect(PACK_PRICES.pagos).toBe(15_000);
-    expect(PACK_PRICES.pack).toBe(25_000);
-    expect(PACK_PRICES.espera_pagos).toBe(22_000);
-    expect(PACK_PRICES.pedidos_pagos).toBe(30_000);
-    expect(PACK_PRICES.completo).toBe(35_000);
+describe("Sitio público — sin planes ni prueba gratis", () => {
+  const publicos = [
+    "src/app/page.tsx",
+    "src/app/faq/page.tsx",
+    "src/components/ui/SiteFooter.tsx",
+    "src/components/showroom/scenes.tsx",
+    ...readdirSync(join(root, "src/components/landing")).map((f) => `src/components/landing/${f}`),
+  ];
+
+  it("ninguna pantalla pública linkea a precios ni a la prueba", () => {
+    for (const rel of publicos) {
+      expect(read(rel), rel).not.toMatch(/\/pricing|\/probar|lib\/pricing|[Pp]robá gratis/);
+    }
+    expect(existsSync(join(root, "src/app/pricing"))).toBe(false);
+    expect(existsSync(join(root, "src/app/probar"))).toBe(false);
+  });
+
+  it("los links viejos llevan a la demo", () => {
+    const config = read("next.config.ts");
+    expect(config).toContain('source: "/pricing", destination: "/demo"');
+    expect(config).toContain('source: "/probar", destination: "/demo"');
+  });
+
+  it("el botón principal ofrece la demo en los dos idiomas", () => {
+    expect(translate("es", "home.ctaProbar")).toBe("Probar la demo");
+    expect(translate("en", "home.ctaProbar")).toBe("Try the demo");
   });
 });

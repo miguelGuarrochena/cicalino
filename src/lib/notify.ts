@@ -1,5 +1,7 @@
 "use client";
 
+import { demoMode } from "@/lib/demo";
+
 export interface NotifyResult {
   ok: boolean;
   /* Entregas de Web Push. Cero no implica que el cliente no se enteró:
@@ -46,6 +48,8 @@ const post = async (body: string): Promise<NotifyResult | null> => {
 export const notifyCustomer = async (
   target: { orderId: string } | { waitlistId: string },
 ): Promise<NotifyResult> => {
+  /* En la demo el aviso le llega a la otra pestaña, no hay push que mandar. */
+  if (demoMode) return { ok: true, delivered: 1 };
   const body = JSON.stringify(target);
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt > 0) {

@@ -20,8 +20,9 @@ describe("Low — robots + sitemap", () => {
 
   it("sitemap.ts lista solo rutas de marketing", () => {
     const src = readFileSync(join(root, "src/app/sitemap.ts"), "utf8");
-    expect(src).toContain('"/pricing"');
-    expect(src).toContain('"/probar"');
+    expect(src).toContain('"/demo"');
+    expect(src).not.toContain('"/pricing"');
+    expect(src).not.toContain('"/probar"');
     expect(src).toContain('"/faq"');
     expect(src).toContain('"/privacy"');
     expect(src).toContain('"/terms"');

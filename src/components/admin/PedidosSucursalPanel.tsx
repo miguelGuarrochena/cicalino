@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { serviceClosed } from "@/lib/closed";
 import { useToast } from "@/components/ui/Toast";
 import { Spinner } from "@/components/ui/Spinner";
 import {
@@ -98,6 +99,7 @@ export const PedidosSucursalPanel = ({
                 </p>
               </div>
               <div className="flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:gap-1.5">
+                {!serviceClosed && (
                 <button
                   type="button"
                   onClick={() => void aprobar(p.id)}
@@ -113,6 +115,7 @@ export const PedidosSucursalPanel = ({
                     "Aprobar (pago OK)"
                   )}
                 </button>
+                )}
                 {onAbrir && (
                   <button
                     type="button"

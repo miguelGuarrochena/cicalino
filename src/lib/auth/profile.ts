@@ -1,4 +1,5 @@
 import { createServerSupabase } from "@/lib/supabase/server";
+import { serviceClosed } from "@/lib/closed";
 import type { UserRole } from "@/lib/db/schema";
 
 export interface CurrentProfile {
@@ -50,6 +51,10 @@ export const getCurrentProfile = async (): Promise<CurrentProfile | null> => {
     });
     return null;
   }
+
+  /* Con el servicio cerrado las cuentas de los locales no tienen permisos:
+   * acá se cortan todas las server actions de una vez. */
+  if (serviceClosed && data.rol !== "superadmin") return null;
 
   return {
     id: user.id,

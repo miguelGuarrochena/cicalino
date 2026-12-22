@@ -9,9 +9,8 @@ import { useApp } from "@/components/providers/Providers";
 /**
  * Header de la landing.
  *
- * Jerarquia: un solo boton solido ("Probar gratis"). "Entrar" queda como link
- * de texto porque es una accion de utilidad para quien ya es cliente, no el
- * objetivo de la pagina.
+ * Jerarquia: un solo boton solido ("Ver la demo"). No hay "Entrar": el sitio
+ * es solo demo, y el superadmin entra por /login.
  *
  * Arranca transparente sobre el hero y toma fondo + borde al scrollear, asi el
  * CTA sigue disponible en una pagina larga sin tapar el hero al entrar.
@@ -60,9 +59,6 @@ export const LandingHeader = ({
           <Link href="/como-funciona" className={navLink}>
             {t("nav.comoFunciona")}
           </Link>
-          <Link href="/pricing" className={navLink}>
-            {t("nav.precios")}
-          </Link>
           {/* Not a navigation: it scrolls to the FAQ on this same page and
               only falls back to the href when JS hasn't loaded yet. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -80,21 +76,14 @@ export const LandingHeader = ({
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-3">
-          {/* `sm` y no `md`, igual que FAQ y Precios: el footer esconde los
+          {/* `sm` y no `md`, igual que FAQ: el footer esconde los
               suyos justo en `sm`, así que con `md` quedaba una banda entre 640
               y 767 px —una tablet en vertical— sin tema ni idioma en ningún
               lado de la página. */}
           <Controls className="hidden sm:flex" />
 
           <Link
-            href="/panel"
-            className="flex min-h-11 items-center justify-center rounded-full px-3 text-sm font-semibold text-carbon/65 underline-offset-4 transition hover:text-marca hover:underline sm:px-4"
-          >
-            {t("nav.entrar")}
-          </Link>
-
-          <Link
-            href="/probar"
+            href="/demo"
             className="flex min-h-11 items-center justify-center rounded-full bg-marca px-4 text-sm font-semibold text-crema transition hover:bg-marca-fuerte active:scale-95 sm:px-5"
           >
             {t("nav.probar")}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { useConfigStore } from "@/lib/store/config-store";
-import { orderByToken, useOrdersStore } from "@/lib/store/orders-store";
+import { ORDERS_KEY, orderByToken, useOrdersStore } from "@/lib/store/orders-store";
 import type { IdentificationMode } from "@/lib/store/config-store";
 import type { OrderStatus } from "@/lib/types";
 import type { BrandColorId } from "@/lib/customerBrand";
@@ -112,7 +112,7 @@ export const useCustomerOrder = (
       done();
     }
     const onStorage = (e: StorageEvent) => {
-      if (e.key === "cicalino-pedidos") void useOrdersStore.persist.rehydrate();
+      if (e.key === ORDERS_KEY) void useOrdersStore.persist.rehydrate();
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);

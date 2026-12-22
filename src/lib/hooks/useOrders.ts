@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useOrdersStore } from "@/lib/store/orders-store";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { newDemoToken } from "@/lib/demo";
+import { demoOrdersPage } from "@/lib/mock";
 import { attachLiveRefresh, coalesced, throttled } from "@/lib/realtime";
 import {
   isRealBranchId,
@@ -29,7 +31,7 @@ export interface UseOrdersQuery {
 }
 
 export interface UseOrders {
-  /* Solo la página visible. En modo demo, la lista entera. */
+  /* Solo la página visible. */
   orders: OrderView[];
   /* Cuántos matchean el filtro y la búsqueda, para el paginador. */
   total: number;
@@ -72,6 +74,11 @@ export const useOrders = (
   const demoChange = useOrdersStore((s) => s.cambiarEstado);
 
   const [liveOrders, setLiveOrders] = useState<OrderView[]>([]);
+  const demo = useMemo(
+    () => demoOrdersPage(demoOrders, query),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `query` es un objeto nuevo en cada render.
+    [demoOrders, query.filtro, query.busqueda, query.pagina, query.tam],
+  );
   const [total, setTotal] = useState(0);
   const [conteos, setConteos] = useState(CONTEOS_VACIOS);
   const [proximoNumero, setProximoNumero] = useState(1);
@@ -193,14 +200,14 @@ export const useOrders = (
       if (!live || !branchId) {
         const o: OrderView = {
           id: crypto.randomUUID(),
-          reference: reference?.trim() || String(proximoNumero),
+          reference: reference?.trim() || String(demo.proximoNumero),
           status: "creado",
           createdAt: new Date().toISOString(),
           preparingAt: null,
           readyAt: null,
           pickedUpAt: null,
           cancelledAt: null,
-          qrToken: crypto.randomUUID(),
+          qrToken: newDemoToken(),
           alias: null,
           employee: employee?.name ?? null,
         };
@@ -216,7 +223,7 @@ export const useOrders = (
       if (created) void reload();
       return created;
     },
-    [live, branchId, demoAdd, reload, proximoNumero],
+    [live, branchId, demoAdd, reload, demo.proximoNumero],
   );
 
   const changeStatus = useCallback<UseOrders["changeStatus"]>(
@@ -239,10 +246,10 @@ export const useOrders = (
   );
 
   return {
-    orders: live ? liveOrders : demoOrders,
-    total: live ? total : demoOrders.length,
-    conteos: live ? conteos : CONTEOS_VACIOS,
-    proximoNumero: live ? proximoNumero : 1,
+    orders: live ? liveOrders : demo.items,
+    total: live ? total : demo.total,
+    conteos: live ? conteos : demo.conteos,
+    proximoNumero: live ? proximoNumero : demo.proximoNumero,
     ready,
     live,
     branchName,
