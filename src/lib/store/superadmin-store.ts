@@ -10,6 +10,7 @@ import {
   type ModuleFlags,
 } from "@/lib/pricing";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { DEMO_BRANCH_ID, storeKey } from "@/lib/demo";
 import { addBillingCycle } from "@/lib/billing";
 
 export { PRICE_PER_BRANCH, monthlyPriceForBranch, monthlyPriceForBranches };
@@ -143,7 +144,7 @@ const seed = (): OrganizationRow[] => {
       ultimoPagoEn: null,
       sucursales: [
         {
-          id: "suc-centro",
+          id: DEMO_BRANCH_ID,
           organizationId: org1,
           name: "Centro",
           tipo: "panaderia",
@@ -468,7 +469,7 @@ export const useSuperadminStore = create<SuperadminState>()(
         })),
     }),
     {
-      name: "cicalino-superadmin-v3",
+      name: storeKey("cicalino-superadmin-v3"),
       skipHydration: true,
       partialize: (state) =>
         supabaseConfigured

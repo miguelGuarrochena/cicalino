@@ -7,91 +7,12 @@ import {
   parseInput,
   pushSubscribeSchema,
   qrTokenSchema,
-  leadSchema,
   isValidTransition,
   orderTransitionSources,
 } from "@/lib/schemas";
 
 const UUID = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
 
-describe("solicitudSchema (formulario público)", () => {
-  it("acepta una solicitud válida y normaliza", () => {
-    const r = parseInput(leadSchema, {
-      name: "  Miguel  ",
-      email: "  MIGUEL@Ejemplo.COM ",
-      local: "",
-    });
-    expect(r.ok).toBe(true);
-    if (r.ok) {
-      expect(r.data.name).toBe("Miguel");
-      expect(r.data.email).toBe("miguel@ejemplo.com");
-      expect(r.data.local).toBeUndefined();
-    }
-  });
-
-  it("rechaza email inválido", () => {
-    expect(parseInput(leadSchema, { name: "Ana", email: "no-es-mail" }).ok)
-      .toBe(false);
-  });
-
-  it("rechaza payloads gigantes", () => {
-    const r = parseInput(leadSchema, {
-      name: "x".repeat(5000),
-      email: "a@b.com",
-    });
-    expect(r.ok).toBe(false);
-  });
-
-  it("ignora campos de más (no hay mass-assignment)", () => {
-    const r = parseInput(leadSchema, {
-      name: "Ana",
-      email: "a@b.com",
-      status: "atendida",
-      id: "inyectado",
-    });
-    expect(r.ok).toBe(true);
-    if (r.ok) expect("estado" in r.data).toBe(false);
-  });
-
-  it("acepta contrato completo y rechaza contrato incompleto", () => {
-    const ok = parseInput(leadSchema, {
-      name: "Ana",
-      email: "a@b.com",
-      telefono: "+54 9 11 5555 5555",
-      local: "Café Ana",
-      direccion: "Av. Corrientes 1234",
-      tipo: "contrato",
-      plan: "anual",
-      pack: "pack",
-      cuil: "20-12345678-9",
-    });
-    expect(ok.ok).toBe(true);
-    if (ok.ok) {
-      expect(ok.data.tipo).toBe("contrato");
-      expect(ok.data.plan).toBe("anual");
-      expect(ok.data.pack).toBe("pack");
-      expect(ok.data.cuil).toBe("20123456789");
-      expect(ok.data.telefono).toContain("11");
-    }
-    expect(
-      parseInput(leadSchema, {
-        name: "Ana",
-        email: "a@b.com",
-        tipo: "contrato",
-      }).ok,
-    ).toBe(false);
-    expect(
-      parseInput(leadSchema, {
-        name: "Ana",
-        email: "a@b.com",
-        local: "Café",
-        telefono: "1155555555",
-        tipo: "contrato",
-        plan: "mensual",
-      }).ok,
-    ).toBe(false);
-  });
-});
 
 describe("crearOrganizacionSchema", () => {
   const base = {

@@ -53,15 +53,14 @@ export const buildCsp = (
     sb ? `https://${sb}` : "",
     sb ? `wss://${sb}` : "",
     sentry ? `https://${sentry}` : "",
-    "https://challenges.cloudflare.com",
     "https://vitals.vercel-insights.com",
   ].filter(Boolean);
 
   /* Ojo con la tentación de poner las dos: cuando hay un nonce, el navegador
    * IGNORA 'unsafe-inline' por completo. Es una u otra. */
   const scriptSrc = admiteNonce(pathname)
-    ? `script-src 'self' 'nonce-${nonce}' https://challenges.cloudflare.com`
-    : `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com`;
+    ? `script-src 'self' 'nonce-${nonce}'`
+    : `script-src 'self' 'unsafe-inline'`;
 
   return [
     "default-src 'self'",
@@ -70,8 +69,8 @@ export const buildCsp = (
     "font-src 'self' data:",
     "img-src 'self' data: blob:",
     `connect-src ${conexiones.join(" ")}`,
-    "frame-src https://challenges.cloudflare.com",
-    "worker-src 'self' blob: https://challenges.cloudflare.com",
+    "frame-src 'none'",
+    "worker-src 'self' blob:",
     "manifest-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",

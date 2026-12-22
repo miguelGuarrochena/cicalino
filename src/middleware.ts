@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { buildCsp, cspEnforce } from "@/lib/security/csp";
+import { DEMO_COOKIE } from "@/lib/demo";
 import { tieneCookieDeSesion } from "@/lib/security/session-cookie";
 
 type CookieItem = { name: string; value: string; options?: CookieOptions };
@@ -43,6 +44,13 @@ export const middleware = async (req: NextRequest) => {
   const anon =
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  /* La demo no lleva cuenta. Solo abre las pantallas de /panel, que no traen
+   * datos: con la cookie puesta el navegador usa los de ejemplo, y lo real lo
+   * sigue cuidando la base (RLS). /admin queda afuera. */
+  if (path.startsWith("/panel") && req.cookies.get(DEMO_COOKIE)?.value === "1") {
+    return seguir();
+  }
 
   if ((!url || !anon) && process.env.NODE_ENV === "production" && protegido) {
     return conCsp(

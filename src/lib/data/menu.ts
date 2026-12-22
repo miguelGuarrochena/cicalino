@@ -67,7 +67,7 @@ export const fetchMenuProducts = async (
   branchId: string,
 ): Promise<DataResult<MenuProductView[]>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return ok([]);
+  if (!supabase) return ok((await import("@/lib/data/demoMenu")).demoProducts());
   const { data, error } = await supabase
     .from("productos")
     .select(PRODUCT_COLUMNS)
@@ -86,7 +86,7 @@ export const fetchMenuCategories = async (
   branchId: string,
 ): Promise<DataResult<MenuCategoryView[]>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return ok([]);
+  if (!supabase) return ok((await import("@/lib/data/demoMenu")).demoCategories());
   const { data, error } = await supabase
     .from("categorias")
     .select(CATEGORY_COLUMNS)
@@ -134,9 +134,25 @@ export const saveMenuProduct = async (
   id?: string,
 ): Promise<SaveProductResult> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { ok: false, message: "Sin conexión." };
   const v = parseInput(menuProductSchema, input);
   if (!v.ok) return { ok: false, message: v.error };
+  if (!supabase) {
+    const product = (await import("@/lib/data/demoMenu")).saveDemoProduct(
+      {
+        name: v.data.name,
+        description: v.data.description ?? null,
+        category: v.data.category ?? null,
+        price: v.data.price,
+        cost: v.data.cost ?? null,
+        imageUrl: v.data.imageUrl ?? null,
+        active: v.data.active,
+        order: v.data.order,
+        choice: v.data.choice,
+      },
+      id,
+    );
+    return { ok: true, product };
+  }
   const row = {
     nombre: v.data.name,
     descripcion: v.data.description ?? null,
@@ -162,7 +178,10 @@ export const saveMenuProduct = async (
 
 export const deleteMenuProduct = async (id: string): Promise<boolean> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return false;
+  if (!supabase) {
+    (await import("@/lib/data/demoMenu")).deleteDemoProduct(id);
+    return true;
+  }
   const { error } = await supabase.from("productos").delete().eq("id", id);
   if (error) reportError("panel.carta.borrar", error, { id });
   return !error;
@@ -179,9 +198,14 @@ export const saveMenuCategory = async (
   previousName?: string,
 ): Promise<SaveCategoryResult> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { ok: false, message: "Sin conexión." };
   const v = parseInput(menuCategorySchema, input);
   if (!v.ok) return { ok: false, message: v.error };
+  if (!supabase) {
+    const category = (await import("@/lib/data/demoMenu")).saveDemoCategory(v.data, id);
+    return category
+      ? { ok: true, category }
+      : { ok: false, message: "Ya existe una categoría con ese nombre." };
+  }
   const row = {
     nombre: v.data.name,
     activa: v.data.active,
@@ -214,7 +238,10 @@ export const deleteMenuCategory = async (
   category: MenuCategoryView,
 ): Promise<boolean> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return false;
+  if (!supabase) {
+    (await import("@/lib/data/demoMenu")).deleteDemoCategory(category);
+    return true;
+  }
   const { error: productsError } = await supabase
     .from("productos")
     .update({ categoria: null })

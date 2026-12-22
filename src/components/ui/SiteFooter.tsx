@@ -49,12 +49,6 @@ export const SiteFooter = ({
             {t("nav.comoFunciona")}
           </Link>
           <Link
-            href="/pricing"
-            className="underline-offset-2 transition hover:text-carbon hover:underline"
-          >
-            {t("nav.precios")}
-          </Link>
-          <Link
             href="/faq"
             className="underline-offset-2 transition hover:text-carbon hover:underline"
           >

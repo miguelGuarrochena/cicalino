@@ -190,16 +190,10 @@ export const SplitBillSection = () => {
 
             <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
               <Link
-                href="/probar"
+                href="/demo"
                 className="flex min-h-12 items-center justify-center rounded-full bg-marca px-7 text-sm font-semibold text-crema transition hover:bg-marca-fuerte active:scale-95"
               >
                 {t("home.ctaProbar")}
-              </Link>
-              <Link
-                href="/pricing"
-                className="flex min-h-12 items-center justify-center rounded-full border-2 border-marca px-6 text-sm font-semibold text-marca transition hover:bg-marca hover:text-crema active:scale-95"
-              >
-                {t("home.pagos.ctaPrecio")}
               </Link>
             </div>
           </div>

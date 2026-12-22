@@ -6,13 +6,12 @@ const root = process.cwd();
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 describe("FASE 2 — hardening de superficie", () => {
-  it("PIN, login, reset, contrato, alias, cancelar y leads usan failClosed", () => {
+  it("PIN, login, reset, contrato, alias, y cancelar usan failClosed", () => {
     for (const rel of [
       "src/lib/actions/pin.ts",
       "src/lib/auth/actions.ts",
       "src/lib/actions/password.ts",
       "src/lib/actions/contract.ts",
-      "src/lib/actions/leads.ts",
       "src/app/api/e/[token]/cancelar/route.ts",
       "src/app/api/p/[token]/alias/route.ts",
     ]) {

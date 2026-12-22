@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { newDemoToken, storeKey } from "@/lib/demo";
 import type {
   WaitlistStatus,
   WaitlistView,
@@ -57,6 +58,8 @@ interface WaitlistState {
 
 const iso = (minsAgo = 0) =>
   new Date(Date.now() - minsAgo * 60_000).toISOString();
+
+export const WAITLIST_KEY = storeKey("cicalino-espera-demo-v4");
 
 const buildTables = (n: number, prev: TableView[] = []): TableView[] => {
   const map = new Map(prev.map((m) => [m.number, m]));
@@ -139,12 +142,40 @@ export const useWaitlistStore = create<WaitlistState>()(
           reservas: [reservaDemoPronto, reservaDemo],
           esperas: [
             {
+              id: "esp-demo-old",
+              name: "Caro",
+              partySize: 2,
+              status: "sentado",
+              tableNumber: 1,
+              qrToken: newDemoToken(),
+              createdAt: iso(20),
+              notifiedAt: iso(11),
+              seatedAt: iso(9),
+              cancelledAt: null,
+              seenAt: iso(19),
+              employee: "Lucía",
+            },
+            {
+              id: "esp-demo-old2",
+              name: "Juan",
+              partySize: 2,
+              status: "sentado",
+              tableNumber: 3,
+              qrToken: newDemoToken(),
+              createdAt: iso(60),
+              notifiedAt: iso(50),
+              seatedAt: iso(48),
+              cancelledAt: null,
+              seenAt: iso(59),
+              employee: "Lucía",
+            },
+            {
               id: "esp-demo-1",
               name: "García",
               partySize: 4,
               status: "esperando",
               tableNumber: null,
-              qrToken: "11111111-1111-4111-8111-111111111111",
+              qrToken: "de300000-1111-4111-8111-111111111111",
               createdAt: iso(12),
               notifiedAt: null,
               seatedAt: null,
@@ -158,7 +189,7 @@ export const useWaitlistStore = create<WaitlistState>()(
               partySize: 2,
               status: "avisado",
               tableNumber: null,
-              qrToken: "22222222-2222-4222-8222-222222222222",
+              qrToken: "de300000-2222-4222-8222-222222222222",
               createdAt: iso(25),
               notifiedAt: iso(2),
               seatedAt: null,
@@ -179,7 +210,7 @@ export const useWaitlistStore = create<WaitlistState>()(
           partySize: Math.max(1, partySize),
           status: "esperando",
           tableNumber: null,
-          qrToken: crypto.randomUUID(),
+          qrToken: newDemoToken(),
           createdAt: new Date().toISOString(),
           notifiedAt: null,
           seatedAt: null,
@@ -299,7 +330,7 @@ export const useWaitlistStore = create<WaitlistState>()(
           partySize: Math.max(1, partySize ?? cap),
           status: "sentado",
           tableNumber: primaria,
-          qrToken: crypto.randomUUID(),
+          qrToken: newDemoToken(),
           createdAt: now,
           notifiedAt: null,
           seatedAt: now,
@@ -498,7 +529,7 @@ export const useWaitlistStore = create<WaitlistState>()(
         }),
     }),
     {
-      name: "cicalino-espera-demo-v4",
+      name: WAITLIST_KEY,
       skipHydration: true,
       partialize: (s) =>
         supabaseConfigured

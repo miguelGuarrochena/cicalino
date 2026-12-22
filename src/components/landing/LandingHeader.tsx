@@ -9,7 +9,7 @@ import { useApp } from "@/components/providers/Providers";
 /**
  * Header de la landing.
  *
- * Jerarquia: un solo boton solido ("Probar gratis"). "Entrar" queda como link
+ * Jerarquia: un solo boton solido ("Ver la demo"). "Entrar" queda como link
  * de texto porque es una accion de utilidad para quien ya es cliente, no el
  * objetivo de la pagina.
  *
@@ -60,9 +60,6 @@ export const LandingHeader = ({
           <Link href="/como-funciona" className={navLink}>
             {t("nav.comoFunciona")}
           </Link>
-          <Link href="/pricing" className={navLink}>
-            {t("nav.precios")}
-          </Link>
           {/* Not a navigation: it scrolls to the FAQ on this same page and
               only falls back to the href when JS hasn't loaded yet. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -80,7 +77,7 @@ export const LandingHeader = ({
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-3">
-          {/* `sm` y no `md`, igual que FAQ y Precios: el footer esconde los
+          {/* `sm` y no `md`, igual que FAQ: el footer esconde los
               suyos justo en `sm`, así que con `md` quedaba una banda entre 640
               y 767 px —una tablet en vertical— sin tema ni idioma en ningún
               lado de la página. */}
@@ -94,7 +91,7 @@ export const LandingHeader = ({
           </Link>
 
           <Link
-            href="/probar"
+            href="/demo"
             className="flex min-h-11 items-center justify-center rounded-full bg-marca px-4 text-sm font-semibold text-crema transition hover:bg-marca-fuerte active:scale-95 sm:px-5"
           >
             {t("nav.probar")}

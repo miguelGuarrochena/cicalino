@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { supabaseConfigured } from "@/lib/supabase/config";
 import { isRealBranchId } from "@/lib/data/orders";
 import { fetchTableBills, subscribeTableBills } from "@/lib/data/tables";
 import { attachLiveRefresh, coalesced } from "@/lib/realtime";
@@ -135,7 +134,8 @@ const empty = {
 };
 
 export const useTableBills = (branchId: string | null) => {
-  const live = supabaseConfigured && isRealBranchId(branchId);
+  /* En la demo también hay cuentas: salen de demoTables. */
+  const live = isRealBranchId(branchId);
 
   const subscribe = useCallback(
     (onChange: () => void) => {

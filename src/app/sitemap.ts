@@ -3,8 +3,8 @@ import { appBaseUrl } from "@/lib/appUrl";
 
 const RUTAS_PUBLICAS = [
   "/",
-  "/pricing",
-  "/probar",
+  "/demo",
+  "/como-funciona",
   "/faq",
   "/privacy",
   "/terms",

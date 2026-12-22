@@ -36,6 +36,5 @@ describe("Panel — acceso", () => {
   it("Entrar de la landing y el marketing va al panel", () => {
     expect(read("src/components/landing/LandingHeader.tsx")).toContain('href="/panel"');
     expect(read("src/app/faq/page.tsx")).toContain('href="/panel"');
-    expect(read("src/app/pricing/page.tsx")).toContain('href="/panel"');
   });
 });

@@ -5,6 +5,7 @@ import {
   fetchCustomerOrderFull,
   markCustomerOrderSeen,
 } from "@/lib/data/customer-order";
+import { isDemoToken } from "@/lib/demo";
 import { qrTokenSchema } from "@/lib/schemas";
 import type { InitialCustomerOrder } from "@/lib/hooks/useCustomerOrder";
 
@@ -37,6 +38,11 @@ const CustomerPage = async ({
 
   if (!qrTokenSchema.safeParse(token).success) {
     return <CustomerWaiting token={token} initial={{ kind: "not-found" }} />;
+  }
+
+  /* Pedido de la demo: vive en el navegador de quien lo creó. */
+  if (isDemoToken(token)) {
+    return <CustomerWaiting token={token} initial={{ kind: "unknown" }} />;
   }
 
   const res = await fetchCustomerOrderFull(token);

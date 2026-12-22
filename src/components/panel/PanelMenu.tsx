@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useApp } from "@/components/providers/Providers";
 import { InstallButton } from "@/components/pwa/InstallButton";
 import { signOut } from "@/lib/auth/actions";
+import { demoMode, leaveDemo } from "@/lib/demo";
 import { clearSessionLocal } from "@/lib/store/session-store";
 import type { Locale } from "@/lib/i18n";
 import Link from "next/link";
@@ -37,6 +38,10 @@ export const PanelMenu = () => {
   }, [open]);
 
   const salir = async () => {
+    if (demoMode) {
+      leaveDemo();
+      return;
+    }
     clearSessionLocal();
     await signOut();
   };
@@ -165,7 +170,11 @@ export const PanelMenu = () => {
               <polyline points="16 17 21 12 16 7" />
               <line x1="21" y1="12" x2="9" y2="12" />
             </svg>
-            {locale === "en" ? "Log out" : "Cerrar sesión"}
+            {demoMode
+              ? t("demo.salir")
+              : locale === "en"
+                ? "Log out"
+                : "Cerrar sesión"}
           </button>
         </div>
       )}

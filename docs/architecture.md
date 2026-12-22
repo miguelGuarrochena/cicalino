@@ -25,13 +25,13 @@ cicalino/
 │   │   │   ├── push/             # subscribe + notify
 │   │   │   └── cron/cobros/      # cobros, mails, expiraciones (CRON_SECRET)
 │   │   ├── robots.ts / sitemap.ts
-│   │   └── login|pricing|probar|faq|privacy|terms
+│   │   └── login|demo|faq|privacy|terms
 │   ├── components/{panel,customer,admin,landing,ui}/
 │   └── lib/
 │       ├── actions/              # Server Actions autenticadas
 │       ├── server/               # helpers privilegiados (server-only)
 │       ├── data/                 # lecturas/escrituras del panel (RLS)
-│       ├── security/             # CSP, rate limit, Turnstile, IP
+│       ├── security/             # CSP, rate limit, IP
 │       ├── db/schema.ts          # tipado Drizzle (no es la fuente de verdad)
 │       ├── supabase/             # client / server / admin
 │       └── store/                # Zustand (demo + sesión/config)
@@ -413,7 +413,7 @@ las policies se comportan igual que en producción.
 - `CSP_ENFORCE=1` ya se puede activar: la CSP se arma distinta según la ruta
   (`lib/security/csp.ts`). Las dinámicas (`/p`, `/e`, `/m`, `/aceptar`, `/admin`)
   llevan nonce y protegen contra scripts inyectados; las estáticas (`/`,
-  `/login`, `/pricing`, `/faq`, `/probar`, `/terms`, `/panel/*`) se generan en
+  `/login`, `/demo`, `/faq`, `/terms`, `/panel/*`) se generan en
   el build —cuando todavía no hay request ni nonce— así que van con
   `'unsafe-inline'`. El resto de las directivas (`frame-ancestors`,
   `object-src`, `base-uri`, `form-action`, `connect-src`) aplica en todas.

@@ -19,6 +19,7 @@ import {
 } from "@/lib/tableBill";
 import type { CierreRow } from "@/lib/historial";
 import type { z } from "zod";
+import { watchDemoTables } from "@/lib/data/demoWatch";
 
 /* Panel side of split payments. Reads go through RLS with the staff session;
  * every mutation of bills and payments is an RPC that re-checks access,
@@ -32,7 +33,7 @@ const rpc = async (
   scope: string,
 ): Promise<RpcOutcome> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { ok: false, reason: "not-configured" };
+  if (!supabase) return (await import("@/lib/data/demoTables")).demoRpc(fn, args);
   const { data, error } = await supabase.rpc(fn, args);
   if (error) {
     reportError(scope, error, args);
@@ -50,7 +51,7 @@ export const fetchTableBills = async (
   branchId: string,
 ): Promise<DataResult<TableBill[]>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return ok([]);
+  if (!supabase) return ok((await import("@/lib/data/demoTables")).demoBills());
   const { data, error, status } = await supabase.rpc("mesas_cuentas", { p_local: branchId });
   if (error) {
     return fail(reportQueryError("panel.mesas.cuentas", error, status, { branchId }));
@@ -81,7 +82,7 @@ export const fetchTableClosings = async (
   },
 ): Promise<DataResult<{ total: number; items: CierreRow[] }>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return ok({ total: 0, items: [] });
+  if (!supabase) return ok((await import("@/lib/data/demoTables")).demoClosings(args));
   const { data, error } = await supabase.rpc("mesas_cierres", {
     p_local: branchId,
     p_desde: args.desde,
@@ -119,7 +120,7 @@ export const fetchTableBill = async (
   sessionId: string,
 ): Promise<TableBill | null> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return null;
+  if (!supabase) return (await import("@/lib/data/demoTables")).demoBill(sessionId);
   const { data, error } = await supabase.rpc("mesa_cuenta", { p_sesion: sessionId });
   if (error) {
     reportError("panel.mesas.cuenta", error, { sessionId });
@@ -137,7 +138,7 @@ export const subscribeTableBills = (
   onChange: () => void,
 ): { unsubscribe: () => void; isHealthy: () => boolean } => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { unsubscribe: () => {}, isHealthy: () => false };
+  if (!supabase) return watchDemoTables(onChange);
 
   const fire = debounced(onChange);
   let channel: RealtimeChannel | null = null;
@@ -218,6 +219,9 @@ export const registerStaffPayment = async (
 ): Promise<RpcOutcome> => {
   const v = parseInput(staffPaymentSchema, draft);
   if (!v.ok) return { ok: false, reason: "datos-invalidos" };
+  if (!createBrowserSupabase()) {
+    return (await import("@/lib/data/demoTables")).demoStaffPayment(sessionId, v.data);
+  }
   return rpc(
     "registrar_pago_personal",
     { p_sesion: sessionId, p_datos: paymentDatos(v.data), p_empleado: employeeId },
@@ -247,7 +251,7 @@ export interface TableQrView {
 
 export const fetchTableQrs = async (branchId: string): Promise<DataResult<TableQrView[]>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return ok([]);
+  if (!supabase) return ok((await import("@/lib/data/demoTables")).demoQrs());
   const { data, error } = await supabase
     .from("mesas")
     .select("id, numero, qr_token, qr_generado_en, qr_activo")
@@ -323,7 +327,7 @@ export const fetchPaymentSettings = async (
   const supabase = createBrowserSupabase();
   if (!supabase) {
     return ok({
-      settings: mapPaymentSettings(null),
+      settings: (await import("@/lib/data/demoTables")).demoSettings(),
       surchargeDeclaredAt: null,
       mercadoPago: { connected: false, userId: null, expiresAt: null },
     });
@@ -362,9 +366,12 @@ export const savePaymentSettings = async (
   input: PaymentSettings,
 ): Promise<{ ok: true } | { ok: false; message: string }> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return { ok: false, message: "Sin conexión." };
   const v = parseInput(paymentSettingsSchema, input);
   if (!v.ok) return { ok: false, message: v.error };
+  if (!supabase) {
+    (await import("@/lib/data/demoTables")).saveDemoSettings(input);
+    return { ok: true };
+  }
   const { error } = await supabase.from("local_cobros").upsert(
     {
       local_id: branchId,
@@ -416,7 +423,7 @@ export const fetchTableHistory = async (
   sessionId: string,
 ): Promise<DataResult<TableEventView[]>> => {
   const supabase = createBrowserSupabase();
-  if (!supabase) return ok([]);
+  if (!supabase) return ok((await import("@/lib/data/demoTables")).demoHistory(sessionId));
   const { data, error } = await supabase.rpc("mesa_historial", { p_sesion: sessionId });
   if (error) {
     reportError("panel.mesas.historial", error, { sessionId });

@@ -16,60 +16,6 @@ import {
 
 export * from "./common";
 
-export const leadSchema = z.object({
-  name: textField(2, 120, "tu nombre"),
-  email,
-  telefono,
-  cuil,
-  local: optionalTextField(120, "el nombre del local"),
-  ciudad: optionalTextField(80, "la ciudad"),
-  direccion: optionalTextField(160, "la dirección"),
-  tipo: z.enum(["prueba", "contrato"]).optional().default("prueba"),
-  plan: z.enum(["mensual", "anual"]).optional(),
-  pack: z
-    .enum(["pedidos", "espera", "pagos", "pack", "pedidos_pagos", "espera_pagos", "completo"])
-    .optional(),
-  turnstileToken: z.string().max(2048).optional(),
-}).superRefine((v, ctx) => {
-  if (v.tipo !== "contrato") return;
-  if (!v.plan) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "Elegí un plan (mensual o anual).",
-      path: ["plan"],
-    });
-  }
-  if (!v.pack) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "Elegí qué módulos querés contratar.",
-      path: ["pack"],
-    });
-  }
-  if (!v.local || v.local.length < 2) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "Completá el nombre del local o empresa.",
-      path: ["local"],
-    });
-  }
-  if (!(v.telefono && v.telefono.replace(/\D/g, "").length >= 8)) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "Completá un teléfono válido (mín. 8 dígitos).",
-      path: ["telefono"],
-    });
-  }
-  if (!(v.cuil && v.cuil.length === 11)) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "Completá un CUIL/CUIT válido (11 dígitos).",
-      path: ["cuil"],
-    });
-  }
-});
-export type LeadInput = z.infer<typeof leadSchema>;
-
 export const branchInputSchema = z.object({
   name: textField(2, 80, "el nombre de la sucursal"),
   tipo: tipoNegocio,

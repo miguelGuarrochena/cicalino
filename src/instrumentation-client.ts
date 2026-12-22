@@ -2,8 +2,8 @@ import * as Sentry from "@sentry/nextjs";
 
 /* Sentry en el navegador.
  *
- * Sin DSN no arranca, y la app funciona igual: mismo criterio que Upstash,
- * Resend y Turnstile. Así un deploy sin la variable no se rompe, solo deja de
+ * Sin DSN no arranca, y la app funciona igual: mismo criterio que Upstash y
+ * Resend. Así un deploy sin la variable no se rompe, solo deja de
  * reportar. */
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 

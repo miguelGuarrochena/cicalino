@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Controls } from "@/components/ui/Controls";
 import { Logo } from "@/components/ui/Logo";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { useApp } from "@/components/providers/Providers";
 import { useSessionStore, type CurrentRole } from "@/lib/store/session-store";
+import { demoMode, leaveDemo } from "@/lib/demo";
 import { isEmail } from "@/lib/validations";
 import { signIn } from "@/lib/auth/actions";
 
@@ -26,6 +27,12 @@ const EntrarPage = () => {
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [errors, setErrors] = useState<{ email?: string; pass?: string }>({});
+
+  /* Quien entra con su cuenta sale de la demo: si no, vería los datos de
+   * ejemplo en vez de los suyos. */
+  useEffect(() => {
+    if (demoMode) leaveDemo(window.location.pathname + window.location.search);
+  }, []);
 
   const submitLogin = async (e: React.FormEvent) => {
     e.preventDefault();

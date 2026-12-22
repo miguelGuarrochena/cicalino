@@ -89,5 +89,5 @@ console.log(`
   Para abrirla:   pnpm presentacion
   o doble clic en presentacion-offline/Abrir presentación.command
 
-  "Probá gratis" y "Ver el producto real" llevan a ${appUrl} (eso sí necesita internet).
+  "Probar la demo" lleva a ${appUrl} (eso sí necesita internet).
 `);

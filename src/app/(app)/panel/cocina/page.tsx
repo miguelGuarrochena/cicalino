@@ -20,7 +20,6 @@ import type { DataError } from "@/lib/data/result";
 import { OrderItemBits } from "@/components/OrderItemBits";
 import { dingNew } from "@/lib/sound";
 import { attachLiveRefresh, coalesced } from "@/lib/realtime";
-import { supabaseConfigured } from "@/lib/supabase/config";
 import {
   kitchenLanes,
   type KitchenLane,
@@ -52,7 +51,6 @@ export default function CocinaPage() {
   const knownBranch = useRef(branchId);
 
   const live =
-    supabaseConfigured &&
     isRealBranchId(branchId) &&
     cocinaModo === "pantalla" &&
     jornadaActiva &&

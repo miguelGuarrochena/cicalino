@@ -12,7 +12,6 @@ import {
 import {
   guestOrderSchema,
   guestPaymentSchema,
-  leadSchema,
   paymentDatos,
   paymentSettingsSchema,
   staffPaymentSchema,
@@ -182,17 +181,6 @@ describe("Pagos divididos — módulo comercial", () => {
   });
 
   it("una solicitud del pack completo habilita los tres módulos", () => {
-    const lead = leadSchema.safeParse({
-      name: "Juan Pérez",
-      email: "juan@ejemplo.com",
-      telefono: "3415551234",
-      cuil: "20123456789",
-      local: "La Esquina",
-      tipo: "contrato",
-      plan: "mensual",
-      pack: "completo",
-    });
-    expect(lead.success).toBe(true);
     const p = leadToOrgPayload({ nombre: "Juan", email: "juan@ejemplo.com", tipo: "contrato", pack: "completo", local: "La Esquina" });
     expect(p).toMatchObject({ moduloPedidos: true, moduloEspera: true, moduloPagos: true });
     expect(isPackId("todo")).toBe(false);

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { useConfigStore } from "@/lib/store/config-store";
-import { useWaitlistStore } from "@/lib/store/waitlist-store";
+import { useWaitlistStore, WAITLIST_KEY } from "@/lib/store/waitlist-store";
 import type { WaitlistStatus } from "@/lib/types";
 import type { BrandColorId, CustomerBrand } from "@/lib/customerBrand";
 import {
@@ -203,7 +203,7 @@ export const useCustomerWaitlist = (
       done();
     }
     const onStorage = (e: StorageEvent) => {
-      if (e.key === "cicalino-espera-demo-v3")
+      if (e.key === WAITLIST_KEY)
         void useWaitlistStore.persist.rehydrate();
     };
     window.addEventListener("storage", onStorage);

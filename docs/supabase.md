@@ -3,6 +3,9 @@
 Cicalino usa **Supabase** para base de datos, **auth** (login por email + contraseña)
 y **realtime** (sync de pedidos entre dispositivos/cajas).
 
+`/demo` muestra el panel con datos inventados que viven en el navegador: no
+necesita Supabase, tampoco en producción (`src/lib/demo.ts`).
+
 En **desarrollo**, si faltan credenciales, la app corre en **modo demo**
 (Zustand). En **producción**, `/panel` y `/admin` responden 503 si faltan las
 vars de Supabase (no se abre el panel sin backend).

@@ -2,20 +2,7 @@
 
 import { useApp } from "@/components/providers/Providers";
 import { ThemedImg } from "@/components/ui/ThemedImg";
-import {
-  PRICE_ORDERS,
-  PRICE_SPLIT,
-  PRICE_WAITLIST,
-} from "@/lib/pricing";
 
-const money = new Intl.NumberFormat("es-AR", {
-  style: "currency",
-  currency: "ARS",
-  maximumFractionDigits: 0,
-});
-
-/* "One platform, three solutions". Prices come from lib/pricing, same source
- * as /pricing and billing, so the cards can't drift from what gets charged. */
 export const ModulesOverview = () => {
   const { t } = useApp();
 
@@ -23,21 +10,18 @@ export const ModulesOverview = () => {
     {
       id: "pedidos",
       img: "bell" as const,
-      price: PRICE_ORDERS,
       accent: "text-marca",
       ring: "hover:border-marca/40",
     },
     {
       id: "espera",
       img: "bell" as const,
-      price: PRICE_WAITLIST,
       accent: "text-espera",
       ring: "hover:border-espera/40",
     },
     {
       id: "pagos",
       img: "bell" as const,
-      price: PRICE_SPLIT,
       accent: "text-marca",
       ring: "hover:border-marca/40",
       nuevo: true,
@@ -73,9 +57,6 @@ export const ModulesOverview = () => {
             </h3>
             <p className="mt-2 flex-1 text-sm text-carbon/65">
               {t(`home.modulo.${m.id}.sub`)}
-            </p>
-            <p className="mt-4 text-xs text-carbon/50">
-              {t("home.desde", { monto: money.format(m.price) })}
             </p>
             {m.id === "pedidos" && (
               <a

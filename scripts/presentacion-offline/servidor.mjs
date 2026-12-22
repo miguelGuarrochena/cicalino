@@ -42,7 +42,7 @@ const TIPOS = {
 };
 
 /* Todo lo que no es la presentación es el producto real: va al sitio. */
-const AL_SITIO = ["/panel", "/login", "/probar", "/pricing", "/faq", "/admin"];
+const AL_SITIO = ["/panel", "/login", "/demo", "/faq", "/admin"];
 
 const servidor = createServer((req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");

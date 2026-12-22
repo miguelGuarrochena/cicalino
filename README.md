@@ -103,7 +103,7 @@ Plantilla: `.env.example`. Valores reales: `.env.local` / Vercel.
 | Ruta | Qué es |
 | --- | --- |
 | `/` | Landing |
-| `/pricing` | Precio + contacto |
+| `/demo` | Demo pública: el panel con datos inventados, sin cuenta |
 | `/panel` | Pedidos + QR |
 | `/panel/metrics` | Métricas (admin) |
 | `/panel/config` | Config + empleados |
@@ -111,7 +111,7 @@ Plantilla: `.env.example`. Valores reales: `.env.local` / Vercel.
 | `/m/[token]` | Mesa: carta, cuenta y pagos divididos |
 | `/panel/mesas` | Cuentas por mesa + QR de mesas |
 | `/admin` | Superadmin |
-| `/login` · `/faq` · `/probar` · `/terms` · `/privacy` | Auxiliares |
+| `/login` · `/faq` · `/terms` · `/privacy` | Auxiliares |
 
 ---
 

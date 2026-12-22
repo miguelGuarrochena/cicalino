@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { DEMO_BRANCH_ID, DEMO_ORG_ID, storeKey } from "@/lib/demo";
 import { businessDayStart, TZ_NEGOCIO } from "@/lib/businessDay";
 import type { ClosedDays } from "@/lib/closedDays";
 
@@ -45,8 +46,8 @@ export const useSessionStore = create<SessionState>()(
   persist(
     (set) => ({
       rol: "admin",
-      organizationId: supabaseConfigured ? null : "org-esquina",
-      sucursalId: supabaseConfigured ? null : "suc-centro",
+      organizationId: supabaseConfigured ? null : DEMO_ORG_ID,
+      sucursalId: supabaseConfigured ? null : DEMO_BRANCH_ID,
       setRol: (role) =>
         set(
           supabaseConfigured
@@ -61,8 +62,8 @@ export const useSessionStore = create<SessionState>()(
                 rol: role,
                 impersonando: null,
                 organizationId:
-                  role === "superadmin" ? null : "org-esquina",
-                sucursalId: role === "superadmin" ? null : "suc-centro",
+                  role === "superadmin" ? null : DEMO_ORG_ID,
+                sucursalId: role === "superadmin" ? null : DEMO_BRANCH_ID,
               },
         ),
       setContexto: (organizationId, branchId) =>
@@ -91,7 +92,7 @@ export const useSessionStore = create<SessionState>()(
         }),
     }),
     {
-      name: "cicalino-session-v2",
+      name: storeKey("cicalino-session-v2"),
       skipHydration: true,
       partialize: (s) => ({
         rol: s.rol,
@@ -134,8 +135,8 @@ export const fichajeVigente = (
 export const clearSessionLocal = () => {
   useSessionStore.setState({
     rol: "admin",
-    organizationId: supabaseConfigured ? null : "org-esquina",
-    sucursalId: supabaseConfigured ? null : "suc-centro",
+    organizationId: supabaseConfigured ? null : DEMO_ORG_ID,
+    sucursalId: supabaseConfigured ? null : DEMO_BRANCH_ID,
     empleadoActivo: null,
     impersonando: null,
   });

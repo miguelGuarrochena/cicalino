@@ -31,6 +31,15 @@ const TerminosPage = () => {
           {es ? (
             <>
               <p>
+                <b className="text-carbon">Cicalino ya no vende planes.</b> La{" "}
+                <Link href="/demo" className="font-semibold text-marca hover:underline">
+                  demo
+                </Link>{" "}
+                es gratis, usa datos inventados y no guarda nada. Lo que sigue
+                sobre contratación, precio y pago vale solo para las cuentas que
+                ya existen.
+              </p>
+              <p>
                 Al usar Cicalino aceptás estos términos. El servicio es una
                 plataforma para negocios gastronómicos: avisos de pedidos
                 listos, recepción (cola y reservas) y pagos divididos en mesa,
@@ -40,8 +49,7 @@ const TerminosPage = () => {
               <p>
                 <b className="text-carbon">Contratación.</b> El servicio se
                 contrata por organización y por cada sucursal activa, según los
-                módulos que tenga habilitados. El alta puede
-                incluir un período de prueba. Al contratar o continuar el
+                módulos que tenga habilitados. Al contratar o continuar el
                 servicio, el responsable aceptá estas bases (por ejemplo mediante
                 el link de aceptación que enviamos por mail) y abona según el
                 plan acordado (mensual o anual).
@@ -116,6 +124,14 @@ const TerminosPage = () => {
           ) : (
             <>
               <p>
+                <b className="text-carbon">Cicalino no longer sells plans.</b> The{" "}
+                <Link href="/demo" className="font-semibold text-marca hover:underline">
+                  demo
+                </Link>{" "}
+                is free, uses made-up data and saves nothing. The clauses below on
+                contracting, pricing and payment apply only to existing accounts.
+              </p>
+              <p>
                 By using Cicalino you accept these terms. The product is a
                 platform for food businesses: order-ready notices, reception
                 (queue and reservations) and split table bills, according to
@@ -124,8 +140,7 @@ const TerminosPage = () => {
               </p>
               <p>
                 <b className="text-carbon">Contracting.</b> The service is sold
-                per organization and branch quota. Onboarding may include a
-                trial. To start or continue, the business owner accepts these
+                per organization and branch quota. To start or continue, the business owner accepts these
                 terms (e.g. via the acceptance link we email) and pays the agreed
                 plan (monthly or yearly).
               </p>
