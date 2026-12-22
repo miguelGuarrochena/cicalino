@@ -31,13 +31,14 @@ const TerminosPage = () => {
           {es ? (
             <>
               <p>
-                <b className="text-carbon">Cicalino ya no vende planes.</b> La{" "}
+                <b className="text-carbon">Cicalino ya no está en servicio.</b>{" "}
+                Quedó solo una{" "}
                 <Link href="/demo" className="font-semibold text-marca hover:underline">
                   demo
-                </Link>{" "}
-                es gratis, usa datos inventados y no guarda nada. Lo que sigue
-                sobre contratación, precio y pago vale solo para las cuentas que
-                ya existen.
+                </Link>
+                : es gratis, usa datos inventados y no guarda nada. Lo que sigue
+                queda como referencia para las cuentas que contrataron el
+                servicio.
               </p>
               <p>
                 Al usar Cicalino aceptás estos términos. El servicio es una
@@ -124,12 +125,13 @@ const TerminosPage = () => {
           ) : (
             <>
               <p>
-                <b className="text-carbon">Cicalino no longer sells plans.</b> The{" "}
+                <b className="text-carbon">Cicalino is no longer in service.</b>{" "}
+                What remains is a{" "}
                 <Link href="/demo" className="font-semibold text-marca hover:underline">
                   demo
-                </Link>{" "}
-                is free, uses made-up data and saves nothing. The clauses below on
-                contracting, pricing and payment apply only to existing accounts.
+                </Link>
+                : it is free, uses made-up data and saves nothing. The rest is
+                kept for reference for the accounts that contracted the service.
               </p>
               <p>
                 By using Cicalino you accept these terms. The product is a

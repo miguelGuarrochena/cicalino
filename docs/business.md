@@ -24,7 +24,8 @@ el celular que el cliente ya tiene.
 ## Modelo de cobro
 
 > **Ya no se venden planes ni hay prueba gratis.** El sitio público es una demo
-> (`/demo`). Lo que sigue vale solo para las cuentas que ya existen.
+> (`/demo`) y el servicio está cerrado (`src/lib/closed.ts`). Lo que sigue queda
+> como referencia de cuando se vendía.
 
 - **Módulos por sucursal:**
   - Solo pedidos: **$20.000** ARS / mes

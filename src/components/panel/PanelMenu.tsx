@@ -136,7 +136,7 @@ export const PanelMenu = () => {
           {/* La home manda al panel cuando ya hay sesión (ver middleware), así
               que este es el camino a la landing: el ?web=1 la deja pasar. */}
           <Link
-            href="/?web=1"
+            href="/"
             onClick={() => setOpen(false)}
             className="mt-1 flex w-full items-center gap-2 rounded-xl px-2 py-2 text-sm text-carbon transition hover:bg-carbon/5"
           >

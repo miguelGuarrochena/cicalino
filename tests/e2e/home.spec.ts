@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-test("la home carga y linkea al panel", async ({ page }) => {
+test("la home carga y linkea a la demo", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Cicalino/i);
-  await expect(page.locator('a[href="/panel"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/demo"]').first()).toBeVisible();
 });

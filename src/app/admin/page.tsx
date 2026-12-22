@@ -18,6 +18,7 @@ import { PaymentModal } from "@/components/admin/PaymentModal";
 import { useSuperadminSync } from "@/lib/hooks/useSuperadminSync";
 import { ensureDemoOrg } from "@/lib/actions/superadmin";
 import { refreshOrganizations } from "@/lib/data/superadmin";
+import { serviceClosed } from "@/lib/closed";
 import { useToast } from "@/components/ui/Toast";
 import { Spinner } from "@/components/ui/Spinner";
 import { MascotLoader } from "@/components/ui/MascotLoader";
@@ -122,6 +123,7 @@ const SuperadminPage = () => {
         <h1 className="font-display text-2xl uppercase tracking-tight text-carbon sm:text-4xl">
           {t("super.subtitulo")}
         </h1>
+        {!serviceClosed && (
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           <button
             type="button"
@@ -146,6 +148,7 @@ const SuperadminPage = () => {
             + {t("super.crear")}
           </button>
         </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -178,12 +181,14 @@ const SuperadminPage = () => {
         }}
       />
       <div id="cobros" className="scroll-mt-20" />
+      {!serviceClosed && (
       <CobrosPanel
         onAbrir={(id) => {
           const org = organizations.find((o) => o.id === id);
           if (org) setModal({ mode: "ver", org });
         }}
       />
+      )}
 
       {orgsError && (
         <div className="rounded-2xl border border-red-300 bg-red-50 px-4 py-3">

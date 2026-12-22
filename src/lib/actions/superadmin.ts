@@ -1,5 +1,6 @@
 "use server";
 
+import { CLOSED_ERROR, serviceClosed } from "@/lib/closed";
 import { getCurrentProfile } from "@/lib/auth/profile";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { startTrial, toDateOnly } from "@/lib/subscription";
@@ -41,6 +42,7 @@ export const createOrganization = async (input: unknown): Promise<Resultado> => 
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const v = parseInput(createOrganizationSchema, input);
   if (!v.ok) return { ok: false, error: v.error };
   return createOrganizationValidated(v.data);
@@ -171,6 +173,7 @@ export const inviteOwnerOnActivate = async (
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const v = parseInput(idSchema, { id: organizationId });
   if (!v.ok) return { ok: false, error: v.error };
   const admin = createAdminSupabase();
@@ -213,6 +216,7 @@ export const activateOrg = async (
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const v = parseInput(idSchema, { id });
   if (!v.ok) return { ok: false, error: v.error };
   const admin = createAdminSupabase();
@@ -454,6 +458,7 @@ export const activateLead = async (id: string): Promise<Resultado> => {
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const v = parseInput(idSchema, { id });
   if (!v.ok) return { ok: false, error: v.error };
   const admin = createAdminSupabase();

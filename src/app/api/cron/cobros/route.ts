@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { sendBillingReminders } from "@/lib/server/billingReminders";
 import { sweepSubscriptions } from "@/lib/server/subscriptionSweep";
+import { serviceClosed } from "@/lib/closed";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
@@ -75,8 +76,9 @@ export const GET = async (req: Request) => {
   }
 
   try {
-    const suscripciones = await sweepSubscriptions();
-    const cobros = await sendBillingReminders();
+    /* Cerrado: ni estados de suscripción ni mails; sigue la limpieza. */
+    const suscripciones = serviceClosed ? null : await sweepSubscriptions();
+    const cobros = serviceClosed ? null : await sendBillingReminders();
 
     /* Mantenimiento diario. Ninguno puede depender de que alguien tenga una
      * pantalla abierta:

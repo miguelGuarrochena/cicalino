@@ -58,7 +58,8 @@ Superadmin (/admin)
 
 Cron (Vercel)
   → Bearer CRON_SECRET + cron_locks (token de ownership)
-  → sweepSubscriptions / billingReminders / expiraciones
+  → expiraciones y limpieza (con `serviceClosed` no corren
+    sweepSubscriptions ni billingReminders)
 ```
 
 La fuente de verdad del schema es `supabase/*.sql` (scripts idempotentes a

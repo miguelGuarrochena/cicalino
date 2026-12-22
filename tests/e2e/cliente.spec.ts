@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-test("un token inexistente muestra 'pedido no encontrado'", async ({ page }) => {
+test("un QR real lleva al aviso de cierre", async ({ page }) => {
   await page.goto("/p/token-que-no-existe");
-  await expect(page.getByText(/Pedido no encontrado/)).toBeVisible();
+  await expect(page).toHaveURL(/\/cerrado$/);
+  await expect(page.getByText(/Cicalino cerró/)).toBeVisible();
 });

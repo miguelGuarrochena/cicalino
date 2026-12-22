@@ -9,9 +9,8 @@ import { useApp } from "@/components/providers/Providers";
 /**
  * Header de la landing.
  *
- * Jerarquia: un solo boton solido ("Ver la demo"). "Entrar" queda como link
- * de texto porque es una accion de utilidad para quien ya es cliente, no el
- * objetivo de la pagina.
+ * Jerarquia: un solo boton solido ("Ver la demo"). No hay "Entrar": el sitio
+ * es solo demo, y el superadmin entra por /login.
  *
  * Arranca transparente sobre el hero y toma fondo + borde al scrollear, asi el
  * CTA sigue disponible en una pagina larga sin tapar el hero al entrar.
@@ -82,13 +81,6 @@ export const LandingHeader = ({
               y 767 px —una tablet en vertical— sin tema ni idioma en ningún
               lado de la página. */}
           <Controls className="hidden sm:flex" />
-
-          <Link
-            href="/panel"
-            className="flex min-h-11 items-center justify-center rounded-full px-3 text-sm font-semibold text-carbon/65 underline-offset-4 transition hover:text-marca hover:underline sm:px-4"
-          >
-            {t("nav.entrar")}
-          </Link>
 
           <Link
             href="/demo"

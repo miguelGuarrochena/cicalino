@@ -39,6 +39,7 @@ import {
   refreshOrganizations,
   updateOrgDb,
 } from "@/lib/data/superadmin";
+import { serviceClosed } from "@/lib/closed";
 import { sendContractLink, getContractLink } from "@/lib/actions/contract";
 
 const required = (v: string) => v.trim().length > 0;
@@ -962,6 +963,7 @@ export const OrgModal = ({
               >
                 {vista.pagado ? "Marcar impago" : "Marcar pagado"}
               </button>
+              {!serviceClosed && (<>
               <button
                 type="button"
                 onClick={() => void mandarContrato()}
@@ -988,6 +990,7 @@ export const OrgModal = ({
                   Mandar por WhatsApp
                 </button>
               )}
+              </>)}
               <button
                 type="button"
                 onClick={() => void darMes()}

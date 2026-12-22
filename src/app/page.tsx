@@ -105,8 +105,6 @@ const Home = () => {
               {t("home.ctaProbar")}
             </Link>
             <p className="text-xs text-carbon/50">{t("home.ctaProbarNota")}</p>
-            {/* Secundario unico. "Ya tengo cuenta" salio de aca: el header
-                sticky ya tiene Entrar siempre visible. */}
             <button
               type="button"
               onClick={() => setWalkOpen(true)}

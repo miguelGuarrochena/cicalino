@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { isPackId, moduleLabel, modulesForPack } from "@/lib/pricing";
 import { useApp } from "@/components/providers/Providers";
+import { serviceClosed } from "@/lib/closed";
 import { useToast } from "@/components/ui/Toast";
 import { Spinner } from "@/components/ui/Spinner";
 import {
@@ -100,6 +101,7 @@ export const SolicitudesPanel = () => {
                 </p>
               </div>
               <div className="flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:gap-1.5">
+                {!serviceClosed && (
                 <button
                   type="button"
                   onClick={() => void activar(s.id)}
@@ -117,6 +119,7 @@ export const SolicitudesPanel = () => {
                     "Preparar (1 mes gratis)"
                   )}
                 </button>
+                )}
                 <button
                   type="button"
                   onClick={() => void descartar(s.id)}

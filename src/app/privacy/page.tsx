@@ -27,6 +27,19 @@ const PrivacidadPage = () => {
           {es ? (
             <>
               <p>
+                <b className="text-carbon">Cicalino ya no está en servicio.</b>{" "}
+                La demo guarda sus datos inventados solo en tu navegador. Los
+                datos de los locales que lo usaron siguen en nuestra base; para
+                pedir una copia o que los borremos, escribinos a{" "}
+                <a
+                  href="mailto:info@cicalino.net"
+                  className="font-semibold text-marca hover:underline"
+                >
+                  info@cicalino.net
+                </a>
+                .
+              </p>
+              <p>
                 Cicalino trata los datos del negocio (local, empleados, pedidos,
                 esperas y cobros) y las suscripciones Web Push del cliente solo
                 para operar el servicio contratado.
@@ -90,6 +103,19 @@ const PrivacidadPage = () => {
             </>
           ) : (
             <>
+              <p>
+                <b className="text-carbon">Cicalino is no longer in service.</b>{" "}
+                The demo keeps its made-up data only in your browser. Data from
+                venues that used it is still in our database; to ask for a copy
+                or for its deletion, email{" "}
+                <a
+                  href="mailto:info@cicalino.net"
+                  className="font-semibold text-marca hover:underline"
+                >
+                  info@cicalino.net
+                </a>
+                .
+              </p>
               <p>
                 Cicalino processes business data (venue, staff, orders, waitlist
                 and payments) and customer Web Push subscriptions only to run

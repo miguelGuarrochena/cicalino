@@ -23,6 +23,12 @@ const dict = {
       privacidad: "Privacidad",
       terminos: "Términos",
     },
+    cerrado: {
+      titulo: "Cicalino cerró",
+      texto:
+        "Este link es de cuando Cicalino estaba en servicio y ya no funciona. Si estás en un local, pedí en el mostrador. Lo que quedó es una demo, con datos inventados.",
+      contacto: "¿Tenías una cuenta y necesitás tus datos?",
+    },
     demo: {
       aviso: "Esto es una demo con datos inventados. Tocá todo: nada se guarda.",
       salir: "Salir de la demo",
@@ -2360,6 +2366,12 @@ const dict = {
       verWeb: "See the website",
       privacidad: "Privacy",
       terminos: "Terms",
+    },
+    cerrado: {
+      titulo: "Cicalino has closed",
+      texto:
+        "This link is from when Cicalino was in service, and it no longer works. If you're at a venue, please order at the counter. What's left is a demo with made-up data.",
+      contacto: "Had an account and need your data?",
     },
     demo: {
       aviso: "This is a demo with made-up data. Try anything: nothing is saved.",

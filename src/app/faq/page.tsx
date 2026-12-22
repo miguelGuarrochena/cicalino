@@ -18,15 +18,9 @@ const FaqPage = () => {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/demo"
-              className="hidden min-h-11 items-center justify-center rounded-full border border-marca/25 bg-crema/70 px-5 text-sm font-semibold text-marca transition hover:bg-marca hover:text-crema sm:flex sm:min-h-0 sm:px-4 sm:py-2"
-            >
-              {t("nav.probar")}
-            </Link>
-            <Link
-              href="/panel"
               className="flex min-h-11 items-center justify-center rounded-full bg-marca px-5 text-sm font-semibold text-crema transition hover:bg-marca-fuerte sm:min-h-0 sm:px-4 sm:py-2"
             >
-              {t("nav.entrar")}
+              {t("nav.probar")}
             </Link>
             <Controls className="hidden sm:flex" />
           </div>

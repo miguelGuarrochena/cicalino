@@ -1,6 +1,7 @@
 "use server";
 
 import { createAdminSupabase } from "@/lib/supabase/admin";
+import { serviceClosed } from "@/lib/closed";
 import { getCurrentProfile } from "@/lib/auth/profile";
 import { sendBillingReminders } from "@/lib/server/billingReminders";
 import {
@@ -65,6 +66,7 @@ export const listPendingCharges = async (): Promise<
 };
 
 export const checkBillingOnAdminOpen = async (): Promise<void> => {
+  if (serviceClosed) return;
   const perfil = await getCurrentProfile();
   if (!perfil || perfil.rol !== "superadmin") return;
   await sendBillingReminders();

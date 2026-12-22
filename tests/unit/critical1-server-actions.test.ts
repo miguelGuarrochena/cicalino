@@ -4,6 +4,10 @@ import { join } from "node:path";
 
 vi.mock("server-only", () => ({}));
 
+/* Acá se prueban los permisos con el servicio abierto; el cierre está en
+ * closed.test.ts. */
+vi.mock("@/lib/closed", () => ({ serviceClosed: false, CLOSED_ERROR: "" }));
+
 vi.mock("@/lib/auth/profile", () => ({
   getCurrentProfile: vi.fn(),
 }));

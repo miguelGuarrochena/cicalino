@@ -1,5 +1,6 @@
 "use server";
 
+import { CLOSED_ERROR, serviceClosed } from "@/lib/closed";
 import { getCurrentProfile } from "@/lib/auth/profile";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email/resend";
@@ -260,6 +261,7 @@ export const approveBranchRequest = async (
   if (!perfil || perfil.rol !== "superadmin") {
     return { ok: false, error: "No autorizado" };
   }
+  if (serviceClosed) return { ok: false, error: CLOSED_ERROR };
   const v = parseInput(idSchema, { id });
   if (!v.ok) return { ok: false, error: v.error };
   const admin = createAdminSupabase();

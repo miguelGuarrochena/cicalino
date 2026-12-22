@@ -6,7 +6,9 @@ avisadores físicos: el cliente escanea un QR con la cámara del celular (sin
 instalar nada) y recibe un aviso en el navegador cuando su pedido está listo
 para retirar.
 
-Gratis para el cliente final; el local paga una tarifa fija por sucursal.
+**Hoy es solo una demo** (`/demo`). El servicio está cerrado con un interruptor,
+`serviceClosed` en `src/lib/closed.ts`: solo el superadmin entra, a `/admin`.
+Los datos siguen en la base.
 
 - **Dominio:** [cicalino.net](https://www.cicalino.net)
 - **Mercado:** Argentina
